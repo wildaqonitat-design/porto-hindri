@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+    --color-pastel-bg: #FDF6F6;
+    --color-pastel-pink: #F08080;
+    --color-pastel-dark: #8B0000;
+    --color-pastel-light: #FFC0CB;
+}
+
+@layer utilities {
+
+    /* Custom floating shapes animation */
+    @keyframes float {
+        0% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-20px) rotate(10deg);
+        }
+
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+    }
+
+    .shape-star,
+    .shape-circle {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .shape-star {
+        clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+}
